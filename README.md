@@ -85,3 +85,5 @@ There is also an active [bug bounty](https://docs.curve.finance/security/securit
 ## License
 
 (c) Curve.Fi, 2020 - [All rights reserved](LICENSE).
+<br>## Welcome to StableSwap Pools<br>Curve's StableSwap minimizes slippage for DeFi swaps—new contributors, start with the factory deployment tutorial for your first pool. Tip: Use CRV for governance! <br>
+
