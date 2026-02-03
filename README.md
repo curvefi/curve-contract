@@ -34,7 +34,7 @@ pip install -r requirements.txt
 * New Curve pools are built from the contract templates at [`contracts/pool-templates`](contracts/pool-templates)
 * Once deployed, the contracts for a pool are added to [`contracts/pools`](contracts/pools)
 
-See the documentation within [`contracts`](contracts) and it's subdirectories for more detailed information on how to get started developing on Curve.
+See the documentation within [`contracts`](contracts) and its subdirectories for more detailed information on how to get started developing on Curve.
 
 ### Running the Tests
 
