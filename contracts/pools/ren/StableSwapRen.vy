@@ -115,7 +115,7 @@ def __init__(_coins: address[N_COINS],
              _pool_token: address,
              _A: uint256, _fee: uint256):
     """
-    _coins: Addresses of ERC20 conracts of coins
+    _coins: Addresses of ERC20 contracts of coins
     _pool_token: Address of the token representing LP share
     _A: Amplification coefficient multiplied by n * (n - 1)
     _fee: Fee to charge for exchanges
