@@ -45,7 +45,7 @@
 
 <!-- If the token has any unexpected behaviours that are not mentioned above, explain them here -->
 
-### Incenvites
+### Incentives
 
 This pool <WILL / WILL NOT> receive incentives other than CRV.
 
