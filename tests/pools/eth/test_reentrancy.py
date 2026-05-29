@@ -56,7 +56,6 @@ event Callback:
 
 called: bool
 
-@payable
 @external
 def __default__():
     if not self.called:
@@ -91,7 +90,6 @@ event Callback:
 
 called: bool
 
-@payable
 @external
 def __default__():
     if not self.called:
@@ -126,7 +124,6 @@ event Callback:
 
 called: bool
 
-@payable
 @external
 def __default__():
     if not self.called:
