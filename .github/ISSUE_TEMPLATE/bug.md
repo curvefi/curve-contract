@@ -3,9 +3,8 @@ name: Bug Report
 about: Report an error that you've encountered.
 ---
 <!--
-If you think you have found a security vulnerability a contract that has already been deployed, please report the vulnerability to security@curve.fi - you may be eligible for our bug bounty program.
-
-PLEASE DO NOT LOG AN ISSUE MENTIONING THE VULNERABILITY.
+Do not post vulnerability details in a public issue. Report them privately to security@curve.finance.
+Bug bounty scope, eligibility and rewards: https://docs.curve.finance/user/security/bug-bounty
 -->
 
 ### Environment information
